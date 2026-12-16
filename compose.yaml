@@ -1,0 +1,14 @@
+services:
+  app:
+    build: { context: ., target: app }
+    ports: ["8000:8000"]
+
+  server-tests:
+    build: { context: ., target: server }
+    command: python -m pytest
+    profiles: [test]
+
+  web-tests:
+    build: { context: ., target: web }
+    command: npm test
+    profiles: [test]
